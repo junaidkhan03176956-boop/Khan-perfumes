@@ -1,0 +1,851 @@
+<title>Khan Perfumes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: dark boutique opening, ivory shelves for browsing, sharp corners, gold used only as emphasis.
+   Single committed look (brand palette is black + ivory), so no dark/light theme switch. */
+:root{
+  --ink:#111111; --ink-2:#1a1613; --brown:#2a211b;
+  --ivory:#F5F0E8; --ivory-2:#EBE4D6;
+  --gold:#C5A46D; --gold-ink:#7D5F2C;
+  --mut-dark:#BDB3A3; --mut-light:#5A5046;
+  --rule-dark:rgba(245,240,232,.16); --rule-light:rgba(17,17,17,.16);
+  --ok:#2F6B4A; --err:#A33A2B;
+  --display:'Cormorant Garamond','Cormorant',Georgia,'Times New Roman',serif;
+  --text:'Jost',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --dur-fast:150ms; --dur-base:300ms; --dur-slow:650ms; --dur-hero:900ms;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --gut:clamp(16px,4vw,40px);
+  --sat:env(safe-area-inset-top,0px);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+img,svg{max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc,var(--gold-ink));outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* bands carry local tokens */
+.band{padding-block:clamp(56px,9vw,112px);background:var(--bg);color:var(--fg);--rule:var(--rule-light)}
+.dark{--bg:var(--ink);--fg:var(--ivory);--mut:var(--mut-dark);--acc:var(--gold);--rule:var(--rule-dark)}
+.dark-2{--bg:var(--brown);--fg:var(--ivory);--mut:var(--mut-dark);--acc:var(--gold);--rule:var(--rule-dark)}
+.light{--bg:var(--ivory);--fg:var(--ink);--mut:var(--mut-light);--acc:var(--gold-ink);--rule:var(--rule-light)}
+.light-2{--bg:var(--ivory-2);--fg:var(--ink);--mut:var(--mut-light);--acc:var(--gold-ink);--rule:var(--rule-light)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);font-weight:500}
+h2.title{font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.01em}
+.lede{color:var(--mut);max-width:58ch}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head .eyebrow{display:block;margin-bottom:14px}
+.note{font-size:13px;color:var(--mut);border:1px solid var(--rule);padding:6px 10px;display:inline-block}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 26px;background:var(--fg,var(--ink));color:var(--bg,var(--ivory));border:1px solid var(--fg,var(--ink));text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-base),color var(--dur-base),border-color var(--dur-base)}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#111}
+.btn.line{background:transparent;color:var(--fg,var(--ink))}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+@media(hover:hover){.btn:hover{background:transparent;color:var(--fg,var(--ink))}.btn.gold:hover{background:transparent;color:var(--gold)}.btn.line:hover{background:var(--fg,var(--ink));color:var(--bg,var(--ivory))}}
+.btn.wa{background:#1F7A4D;border-color:#1F7A4D;color:#fff}
+@media(hover:hover){.btn.wa:hover{background:transparent;color:#1F7A4D}.dark .btn.wa:hover{color:#7BD9A8}}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;background:none;border:0;position:relative;color:inherit}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* announcement + header */
+.announce{background:var(--ink);color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 9px) 16px 9px}
+.announce span{color:var(--mut-dark);padding:0 8px}
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink);color:var(--ivory);border-bottom:1px solid var(--rule-dark)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;line-height:1;gap:5px}
+.logo b{font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:.34em;padding-left:.34em}
+.logo i{font-style:normal;font-size:9px;letter-spacing:.5em;padding-left:.5em;color:var(--gold);display:flex;align-items:center;gap:8px}
+.logo i::before,.logo i::after{content:"";width:14px;height:1px;background:var(--gold)}
+nav.main{display:none}
+nav.main a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mut-dark);padding:8px 0;position:relative;white-space:nowrap}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-base) var(--ease-out)}
+nav.main a:hover,nav.main a[aria-current="page"]{color:var(--ivory)}
+nav.main a:hover::after,nav.main a[aria-current="page"]::after{transform:scaleX(1)}
+.tools{display:flex;align-items:center;gap:2px}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;background:var(--gold);color:#111;font-size:11px;font-weight:600;display:grid;place-items:center;line-height:1}
+.badge:empty{display:none}
+.burger{display:inline-grid}
+@media(min-width:1180px){nav.main{display:flex;gap:22px}.burger{display:none}}
+.mnav{background:var(--ink);border-top:1px solid var(--rule-dark)}
+.mnav a{display:block;padding:15px 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ivory);border-bottom:1px solid var(--rule-dark)}
+.mnav a[aria-current="page"]{color:var(--gold)}
+@media(min-width:1180px){.mnav{display:none!important}}
+
+/* layers */
+#scrim{position:fixed;inset:0;background:rgba(10,8,6,.6);z-index:70;opacity:0;transition:opacity var(--dur-base)}
+#scrim.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--ivory);color:var(--ink);z-index:80;display:flex;flex-direction:column;transform:translateX(100%);transition:transform var(--dur-base) var(--ease-out);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--acc:var(--gold-ink);--mut:var(--mut-light);--rule:var(--rule-light);--fg:var(--ink);--bg:var(--ivory)}
+.drawer.on{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:center;padding:14px max(20px,env(safe-area-inset-right,0px)) 14px 20px;border-bottom:1px solid var(--rule-light)}
+.dr-head h3{font-size:28px}
+.dr-body{flex:1;overflow:auto;padding:8px 20px}
+.dr-foot{padding:18px max(20px,env(safe-area-inset-right,0px)) 20px 20px;border-top:1px solid var(--rule-light);background:var(--ivory-2);display:grid;gap:12px}
+.ci{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule-light)}
+.ci .th{background:var(--tone);aspect-ratio:1;display:block}
+.ci .th svg{width:100%;height:100%;display:block}
+.ci h4{font-size:21px;line-height:1.1}
+.ci small{color:var(--mut-light);display:block}
+.ci .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--rule-light);background:var(--ivory)}
+.qty button{width:40px;height:40px;background:none;border:0;font-size:18px;line-height:1}
+.qty output,.qty input{width:40px;text-align:center;font-variant-numeric:tabular-nums;border:0;background:none;padding:0;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.linkbtn{background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;color:var(--mut-light);font-size:13px}
+.free-bar{height:3px;background:var(--rule-light);position:relative;overflow:hidden}
+.free-bar i{position:absolute;inset:0;background:var(--gold-ink);transform-origin:left;transform:scaleX(var(--p,0));transition:transform var(--dur-slow) var(--ease-out)}
+.tot{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.tot.big{font-family:var(--display);font-size:26px;font-weight:600}
+.empty{text-align:center;padding:48px 8px;color:var(--mut-light);display:grid;gap:16px;justify-items:center}
+.empty h3{font-size:28px;color:var(--ink)}
+
+.searchpane{position:fixed;left:0;right:0;top:0;z-index:80;background:var(--ivory);color:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 18px) 0 22px;transform:translateY(-102%);transition:transform var(--dur-base) var(--ease-out);max-height:90%;overflow:auto;--acc:var(--gold-ink);--mut:var(--mut-light);--rule:var(--rule-light)}
+.searchpane.on{transform:none}
+.sform{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--ink)}
+.sform input{flex:1;border:0;background:none;font-family:var(--display);font-size:clamp(1.6rem,4vw,2.4rem);padding:8px 0;min-width:0;outline:none}
+.sform:focus-within{border-color:var(--gold-ink)}
+.sres{list-style:none;padding:0;margin:14px 0 0;display:grid}
+.sres a{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule-light);text-decoration:none}
+.sres .th{width:56px;aspect-ratio:1;background:var(--tone)}
+.sres .th svg{width:100%;height:100%;display:block}
+.sres b{font-family:var(--display);font-size:21px;font-weight:500;display:block;line-height:1.1}
+.sres small{color:var(--mut-light)}
+
+dialog.qv{border:0;padding:0;background:var(--ivory);color:var(--ink);width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;--acc:var(--gold-ink);--mut:var(--mut-light);--rule:var(--rule-light)}
+dialog.qv::backdrop{background:rgba(10,8,6,.62)}
+.qv-grid{display:grid;grid-template-columns:1fr;position:relative}
+@media(min-width:700px){.qv-grid{grid-template-columns:1fr 1fr}}
+.qv-art{background:var(--tone);aspect-ratio:4/4.4;padding:8%}
+.qv-art svg{width:100%;height:100%;display:block}
+.qv-info{padding:clamp(20px,3vw,36px);display:grid;gap:14px;align-content:start}
+.qv-x{position:absolute;top:6px;right:6px;z-index:2;background:rgba(245,240,232,.9)}
+
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translate(-50%,24px);background:var(--ink);color:var(--ivory);padding:12px 20px;font-size:14px;z-index:90;opacity:0;pointer-events:none;transition:opacity var(--dur-base),transform var(--dur-base) var(--ease-out);border-left:3px solid var(--gold);max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:40;width:52px;height:52px;border-radius:50%;background:#1F7A4D;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.fab .ico{width:26px;height:26px}
+
+/* hero */
+.hero{overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(3rem,7.4vw,6.2rem);line-height:.95;letter-spacing:-.025em;margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.lede{font-size:18px;margin-bottom:34px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{position:relative;aspect-ratio:1/1.02;max-width:560px;width:100%;justify-self:center;background:radial-gradient(60% 55% at 50% 58%,rgba(197,164,109,.34),rgba(197,164,109,0) 70%)}
+.hero-art svg.b{position:absolute;bottom:9%;height:auto}
+.hero-art .b1{left:0%;width:38%}
+.hero-art .b2{left:30%;width:42%;z-index:2}
+.hero-art .b3{right:0%;width:38%}
+.hero-art .plinth{position:absolute;left:4%;right:4%;bottom:8%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero-art .sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(245,240,232,.16) 50%,transparent 60%);transform:translateX(-120%)}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--rule-dark);font-size:13px;color:var(--mut-dark)}
+.hero-meta b{display:block;color:var(--ivory);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+@media(prefers-reduced-motion:no-preference){
+  .hero-in>*{animation:rise var(--dur-hero) var(--ease-out) both;animation-delay:calc(var(--n,0)*90ms + 80ms)}
+  .hero-art svg.b{animation:rise var(--dur-hero) var(--ease-out) both;animation-delay:calc(var(--n,0)*130ms + 250ms)}
+  .hero-art .sweep{animation:sweep 1.8s var(--ease-io) 1.1s 1 both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+
+/* categories */
+.cats{display:grid;gap:16px;grid-template-columns:1fr}
+.cat{position:relative;display:block;min-height:240px;overflow:hidden;text-decoration:none;color:var(--ivory);background:var(--ink);isolation:isolate}
+.cat .art{position:absolute;inset:0;display:grid;place-items:center;background:var(--cbg);z-index:-1}
+.cat .art svg{height:84%;width:auto;transition:transform var(--dur-slow) var(--ease-out)}
+.cat .cap{position:absolute;left:0;right:0;bottom:0;padding:20px;display:flex;justify-content:space-between;align-items:end;gap:12px;background:linear-gradient(0deg,rgba(17,17,17,.82),rgba(17,17,17,0))}
+.cat h3{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.05}
+.cat .go{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+@media(hover:hover){.cat:hover .art svg{transform:scale(1.05) translateY(-4px)}}
+@media(min-width:760px){
+  .cats{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:280px 280px}
+  .cat.tall{grid-row:span 2}
+  .cat.wide{grid-column:span 2}
+  .cat{min-height:0}
+}
+
+/* products */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-bottom:28px}
+.field{display:grid;gap:6px;min-width:0}
+.field label,.lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.inp{height:46px;padding:0 14px;border:1px solid var(--rule-light);background:var(--ivory);width:100%;border-radius:0;color:var(--ink)}
+textarea.inp{height:auto;padding:12px 14px;min-height:110px;resize:vertical}
+.inp:focus{border-color:var(--gold-ink);outline:none;box-shadow:0 0 0 1px var(--gold-ink)}
+.inp[aria-invalid="true"]{border-color:var(--err)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--rule-light);text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:transparent}
+.chip[aria-current="true"]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+@media(hover:hover){.chip:not([aria-current="true"]):hover{border-color:var(--ink)}}
+.grid-p{display:grid;gap:clamp(12px,2.2vw,28px);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.grid-p{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.grid-p{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;min-width:0}
+.card .img{position:relative;display:block;aspect-ratio:4/5;background:var(--tone);overflow:hidden}
+.card .img>a{position:absolute;inset:0;display:block;padding:9% 12% 6%}
+.card .img svg{width:100%;height:100%;display:block;transition:transform var(--dur-slow) var(--ease-out)}
+@media(hover:hover){.card:hover .img svg{transform:scale(1.04)}}
+.tags{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;pointer-events:none}
+.tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;background:var(--ink);color:var(--gold);line-height:1.5}
+.tag.out{background:rgba(245,240,232,.85);color:var(--mut-light);border:1px solid var(--rule-light)}
+.wish{position:absolute;right:4px;top:4px;z-index:3;background:none;border:0;width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+.wish .ico{width:21px;height:21px}
+.wish[aria-pressed="true"] .ico{fill:var(--err);stroke:var(--err)}
+.qvbtn{position:absolute;left:0;right:0;bottom:0;z-index:3;min-height:44px;background:rgba(17,17,17,.92);color:var(--ivory);border:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+@media(hover:hover){.qvbtn{transform:translateY(101%);transition:transform var(--dur-base) var(--ease-out)}.card:hover .qvbtn,.qvbtn:focus-visible{transform:none}}
+.card .body{padding:14px 2px 0;display:grid;gap:4px;flex:1;align-content:start}
+.card .cat-l{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.card h3{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.08}
+.card h3 a{text-decoration:none}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.stars{position:relative;display:inline-block;letter-spacing:2px;line-height:1;font-size:14px;color:var(--rule);font-family:system-ui,sans-serif}
+.stars::before{content:"★★★★★"}
+.stars::after{content:"★★★★★";position:absolute;left:0;top:0;width:var(--p);overflow:hidden;color:var(--acc);white-space:nowrap}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.price b{font-weight:500;font-size:17px}
+.price s{color:var(--mut);font-size:14px}
+.price em{font-style:normal;font-size:12px;color:var(--ok);font-weight:500}
+.card .add{margin-top:12px;min-height:44px;padding:0 10px;font-size:11.5px;letter-spacing:.16em}
+.skel-note{margin-top:20px}
+
+/* story, promo */
+.story{display:grid;gap:36px;grid-template-columns:1fr}
+.story h2{font-size:clamp(2.6rem,6vw,5.2rem);line-height:.98;letter-spacing:-.02em}
+.story h2 em{font-style:italic;color:var(--acc)}
+.story .txt{font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--fg);max-width:52ch}
+.facts{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--rule)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.facts span{color:var(--mut);letter-spacing:.04em;text-transform:none;font-size:14px;text-align:right}
+@media(min-width:900px){.story{grid-template-columns:1.1fr .9fr;gap:80px;align-items:end}}
+.promo{position:relative;overflow:hidden}
+.promo .wrap{display:grid;gap:28px;align-items:center;grid-template-columns:1fr}
+.promo h2{font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1}
+.promo .vis{display:flex;justify-content:center;gap:0;align-items:end;min-height:240px}
+.promo .vis svg{height:260px;width:auto}
+.promo .vis svg:nth-child(2){margin-left:-20px;height:300px}
+@media(min-width:900px){.promo .wrap{grid-template-columns:1.2fr .8fr}}
+
+/* reviews */
+.revs{display:grid;gap:16px}
+.rev{background:var(--ivory);padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+.rev q{font-family:var(--display);font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.3;quotes:none}
+.rev.big q{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.15}
+.rev cite{font-style:normal;font-size:13px;color:var(--mut-light)}
+@media(min-width:900px){.revs{grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto}.rev.big{grid-row:span 2;align-content:space-between}}
+
+/* why */
+.why{display:grid;gap:0;grid-template-columns:1fr}
+.why>div{padding:28px 0;border-top:1px solid var(--rule);display:grid;gap:12px;align-content:start}
+.why h3{font-size:1.6rem;line-height:1.1}
+.why p{color:var(--mut);font-size:15px}
+.why .ico{width:34px;height:34px;color:var(--acc);stroke-width:1.2}
+@media(min-width:760px){.why{grid-template-columns:repeat(4,1fr);gap:0 36px}}
+
+/* instagram */
+.ig{display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.ig{grid-template-columns:repeat(6,1fr)}}
+.ig a{display:block;aspect-ratio:1;position:relative;overflow:hidden;background:var(--t);text-decoration:none}
+.ig svg{width:100%;height:100%;display:block;padding:12% 18% 8%;transition:transform var(--dur-slow) var(--ease-out)}
+.ig a::after{content:"";position:absolute;inset:0;background:rgba(17,17,17,0);transition:background var(--dur-base)}
+@media(hover:hover){.ig a:hover svg{transform:scale(1.06) rotate(-2deg)}.ig a:hover::after{background:rgba(17,17,17,.12)}}
+
+/* footer */
+footer.site{background:var(--ink);color:var(--ivory);padding:clamp(48px,7vw,88px) 0 28px;--acc:var(--gold);--mut:var(--mut-dark);--rule:var(--rule-dark)}
+.fgrid{display:grid;gap:36px;grid-template-columns:1fr}
+@media(min-width:760px){.fgrid{grid-template-columns:1.4fr 1fr 1fr 1.3fr}}
+footer h4{font-family:var(--text);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+footer li a{display:inline-block;padding:7px 0;color:var(--mut-dark);text-decoration:none;font-size:15px}
+footer li a:hover{color:var(--ivory)}
+.social{display:flex;gap:6px;margin-top:18px}
+.social a{width:44px;height:44px;border:1px solid var(--rule-dark);display:grid;place-items:center;color:var(--ivory)}
+.nl{display:flex;gap:0;margin-top:6px}
+.nl input{flex:1;min-width:0;height:46px;background:transparent;border:1px solid var(--rule-dark);border-right:0;padding:0 14px;color:var(--ivory)}
+.nl input:focus{border-color:var(--gold);outline:none}
+.nl button{height:46px;padding:0 18px;background:var(--gold);color:#111;border:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.nl-msg{font-size:13px;color:var(--mut-dark);margin-top:8px;min-height:1.4em}
+.copy{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule-dark);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut-dark)}
+.cline{color:var(--mut-dark);font-size:15px;margin:0 0 6px}
+
+/* pages */
+.crumbs{font-size:13px;color:var(--mut-light);margin-bottom:24px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.page-head{margin-bottom:clamp(24px,4vw,44px)}
+.page-head h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;letter-spacing:-.015em}
+.pd{display:grid;gap:clamp(24px,5vw,72px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.pd{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+.gal{display:grid;gap:10px;align-content:start}
+.gal .main{aspect-ratio:1/1.08;background:var(--tone);padding:7%}
+.gal .main svg{width:100%;height:100%;display:block}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.thumbs button{aspect-ratio:1;border:1px solid transparent;background:var(--tone);padding:8%}
+.thumbs button[aria-pressed="true"]{border-color:var(--ink)}
+.thumbs svg{width:100%;height:100%;display:block}
+.info{display:grid;gap:18px;align-content:start}
+.info h1{font-size:clamp(2.6rem,5vw,4.2rem);line-height:.98}
+.info .price b{font-size:26px}
+.info .price s{font-size:17px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule-light)}
+.notes div{padding:14px;border-right:1px solid var(--rule-light)}
+.notes div:last-child{border:0}
+.notes small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut-light);margin-bottom:4px}
+.buy{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.buy .btn{flex:1 1 180px}
+details{border-top:1px solid var(--rule-light);padding:0}
+details:last-of-type{border-bottom:1px solid var(--rule-light)}
+summary{cursor:pointer;padding:16px 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:20px;line-height:1}
+details[open] summary::after{content:"\2212"}
+summary::-webkit-details-marker{display:none}
+details p,details ul{padding:0 0 18px;color:var(--mut-light);font-size:15px;margin:0}
+details ul{padding-left:18px}
+.co{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.co{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+.form{display:grid;gap:18px}
+.form .two{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:560px){.form .two{grid-template-columns:1fr 1fr}}
+.phone{display:flex}
+.phone span{display:grid;place-items:center;padding:0 14px;border:1px solid var(--rule-light);border-right:0;background:var(--ivory-2);font-variant-numeric:tabular-nums}
+.err{color:var(--err);font-size:13px;min-height:1.2em}
+.pay{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:16px;border:1px solid var(--rule-light);cursor:pointer;align-items:start}
+.opt:has(input:checked){border-color:var(--ink);background:var(--ivory-2)}
+.opt input{margin:3px 0 0;accent-color:var(--ink);width:18px;height:18px}
+.opt b{display:block;font-weight:500}
+.opt small{color:var(--mut-light);font-size:14px;line-height:1.45;display:block}
+.sum{background:var(--ivory-2);padding:clamp(20px,3vw,32px);display:grid;gap:14px;align-content:start;align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px)}
+.sum h2{font-size:30px}
+.sline{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;font-size:15px}
+.sline .th{width:56px;aspect-ratio:1;background:var(--tone)}
+.sline .th svg{width:100%;height:100%;display:block}
+.sline b{font-family:var(--display);font-size:20px;font-weight:500;line-height:1.1;display:block}
+.sline small{color:var(--mut-light)}
+.okmark{width:56px;height:56px;border:1px solid var(--gold-ink);display:grid;place-items:center;color:var(--gold-ink)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.steps li::before{content:attr(data-n);font-family:var(--display);font-size:22px;color:var(--gold-ink);line-height:1.2}
+.pol{max-width:70ch}
+.pol h2{font-size:1.8rem;margin:28px 0 8px}
+.pol li,.pol p{color:var(--mut-light)}
+.kv{display:grid;gap:4px;margin:0}
+.kv dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut-light);margin-top:12px}
+.kv dd{margin:0}
+.two-col{display:grid;gap:clamp(24px,5vw,72px);grid-template-columns:1fr}
+@media(min-width:900px){.two-col{grid-template-columns:1fr 1fr}}
+
+/* reveal: only elements below the first screen wait, and only when motion is allowed */
+@media(prefers-reduced-motion:no-preference){
+  .rv-wait{opacity:0;transform:translateY(18px)}
+  .rv-wait.in{opacity:1;transform:none;transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);transition-delay:calc(var(--i,0)*70ms)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<div id="top"></div>
+<div class="announce">Discover your signature scent <span>|</span> Nationwide delivery available</div>
+<header class="site">
+  <div class="wrap bar">
+    <button class="icon-btn burger" data-action="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo" href="#home" aria-label="Khan Perfumes home"><b>KHAN</b><i>PERFUMES</i></a>
+    <nav class="main" aria-label="Main" id="navmain"></nav>
+    <div class="tools">
+      <button class="icon-btn" data-action="search" aria-label="Search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button class="icon-btn" data-action="cart" aria-label="Open cart"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge" id="cartbadge"></span></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden><div class="wrap" id="navmobile"></div></div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#home" style="align-items:flex-start" aria-label="Khan Perfumes home"><b style="font-size:26px;padding-left:0">KHAN</b><i style="padding-left:0">PERFUMES</i></a>
+        <p class="cline" style="margin-top:18px;max-width:34ch">Fragrances selected to bring elegance and confidence to everyday life, delivered across Pakistan.</p>
+        <a class="btn wa" style="margin-top:14px" data-wa-link target="_blank" rel="noopener">WhatsApp us</a>
+        <div class="social">
+          <a data-ig target="_blank" rel="noopener" aria-label="Khan Perfumes on Instagram"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></a>
+          <a data-fb target="_blank" rel="noopener" aria-label="Khan Perfumes on Facebook"><svg class="ico" viewBox="0 0 24 24"><path d="M14 8.5h2.8V4.6H14a4 4 0 0 0-4 4V11H7.2v3.9H10V21h4v-6.1h2.6l.6-3.9H14V9a.5.5 0 0 1 .5-.5z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Quick links</h4><ul>
+        <li><a href="#shop">Shop All</a></li><li><a href="#shop-men">Men's Fragrances</a></li><li><a href="#shop-women">Women's Fragrances</a></li><li><a href="#shop-unisex">Unisex</a></li><li><a href="#shop-best">Best Sellers</a></li><li><a href="#about">About Us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Policies</h4><ul>
+        <li><a href="#policy-shipping">Shipping policy</a></li><li><a href="#policy-returns">Return policy</a></li><li><a href="#policy-privacy">Privacy policy</a></li><li><a href="#policy-terms">Terms and conditions</a></li></ul></div>
+      <div><h4>Contact</h4>
+        <p class="cline" data-c="phone"></p><p class="cline" data-c="email"></p><p class="cline" data-c="address"></p>
+        <h4 style="margin-top:24px">Newsletter</h4>
+        <form class="nl" id="nlform" novalidate><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" placeholder="Your email" autocomplete="email"><button type="submit">Join</button></form>
+        <p class="nl-msg" id="nlmsg" role="status"></p>
+      </div>
+    </div>
+    <div class="copy"><span id="copy"></span><span>Prices in PKR. Delivery across Pakistan.</span></div>
+  </div>
+</footer>
+
+<a class="fab" data-wa-link target="_blank" rel="noopener" aria-label="Order on WhatsApp"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9.6 8.6c0 3 2.4 5.4 5.4 5.4l1-1.5-2-1-.8.8a4 4 0 0 1-1.6-1.6l.8-.8-1-2z"/></svg></a>
+
+<div id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>
+  <div class="dr-head"><h3>Your cart</h3><button class="icon-btn" data-action="close" aria-label="Close cart"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dr-body" id="drbody"></div>
+  <div class="dr-foot" id="drfoot"></div>
+</aside>
+<section class="searchpane" id="searchpane" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="wrap">
+    <form class="sform" id="sform" role="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><label class="sr" for="sq">Search fragrances</label><input id="sq" type="search" placeholder="Search fragrances, notes, oud, rose" autocomplete="off"><button type="button" class="icon-btn" data-action="close" aria-label="Close search"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+    <ul class="sres" id="sres"></ul>
+  </div>
+</section>
+<dialog class="qv" id="qv" aria-label="Quick view"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ====== Editable settings ====== */
+var CONFIG={
+  whatsapp:'923000000000',            // WhatsApp number, country code first, no + or spaces
+  phoneDisplay:'+92 300 0000000',
+  email:'hello@khanperfumes.example',
+  address:'Shop address, City, Pakistan',
+  instagram:'https://www.instagram.com/',
+  facebook:'https://www.facebook.com/',
+  freeShipOver:5000,
+  shipFee:250,
+  deliveryDays:'3 to 5 working days',
+  showSampleLabels:true,
+  orderEndpoint:'',                   // when empty, orders are sent to the store through WhatsApp
+  newsletterEndpoint:''
+};
+/* ====== Sample products (placeholders: edit names, prices, notes) ====== */
+var PRODUCTS=[
+ {id:1,name:'Midnight Oud',cat:'men',size:'100 ml',price:6500,orig:7800,rating:4.8,pop:98,shape:'slab',liquid:'#5A3A1E',cap:'#1A1A1A',tone:'#E6DCCB',top:'Bergamot, Cardamom',heart:'Oud, Rose',base:'Amber, Musk',desc:'A deep woody evening scent built on smooth oud and a warm amber finish.'},
+ {id:2,name:'Noir Amber',cat:'men',size:'100 ml',price:5800,orig:0,rating:4.6,pop:85,shape:'tall',liquid:'#3B2A22',cap:'#2B2118',tone:'#DDD3C2',top:'Pepper, Citrus',heart:'Leather, Cedar',base:'Amber, Vanilla',desc:'Dark amber with a clean leather edge. Easy to wear from office to dinner.'},
+ {id:3,name:'Rose Velours',cat:'women',size:'100 ml',price:6200,orig:7500,rating:4.9,pop:95,shape:'round',liquid:'#C98A8F',cap:'#C5A46D',tone:'#EADBD3',top:'Pink pepper, Lychee',heart:'Damask rose, Peony',base:'Musk, Sandalwood',desc:'Soft velvety rose with a light fruit opening and a creamy musk base.'},
+ {id:4,name:'Jasmine Hour',cat:'women',size:'50 ml',price:4200,orig:0,rating:4.5,pop:70,shape:'flask',liquid:'#E2C27A',cap:'#C5A46D',tone:'#EDE3CF',top:'Neroli, Pear',heart:'Jasmine, Tuberose',base:'White musk, Cedar',desc:'Bright white florals that settle into a calm, skin-close finish.'},
+ {id:5,name:'Saffron Dusk',cat:'unisex',size:'100 ml',price:5400,orig:6300,rating:4.7,pop:88,shape:'flask',liquid:'#B9772F',cap:'#111111',tone:'#E4D3BA',top:'Saffron, Mandarin',heart:'Iris, Incense',base:'Oud, Benzoin',desc:'Warm saffron and incense in a balanced blend that suits anyone.'},
+ {id:6,name:'Sandal & Smoke',cat:'unisex',size:'100 ml',price:4900,orig:0,rating:4.4,pop:60,shape:'tall',liquid:'#7D6B5A',cap:'#C5A46D',tone:'#DCD6CA',top:'Black tea, Lemon',heart:'Sandalwood, Birch',base:'Smoke, Tonka',desc:'Creamy sandalwood wrapped in a light trail of smoke.'},
+ {id:7,name:'Attar Gulab',cat:'attar',size:'12 ml',price:2800,orig:0,rating:4.7,pop:80,shape:'vial',liquid:'#A8323F',cap:'#C5A46D',tone:'#E8D8CF',top:'Rose petals',heart:'Rose absolute',base:'Sandalwood',desc:'A concentrated rose attar, alcohol free. Apply a little to pulse points.'},
+ {id:8,name:'Attar Mushk',cat:'attar',size:'12 ml',price:3200,orig:3800,rating:4.6,pop:75,shape:'vial',liquid:'#6B4A2B',cap:'#C5A46D',tone:'#E2D6C2',top:'Soft spice',heart:'White musk',base:'Amber, Woods',desc:'A close, long-lasting musk attar with a smooth amber trail.'}
+];
+var CATS={all:"Shop All",men:"Men's Fragrances",women:"Women's Fragrances",unisex:"Unisex",attar:"Attar & Concentrated Perfumes",best:"Best Sellers"};
+var CITIES=['Karachi','Lahore','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Hyderabad','Sialkot','Gujranwala','Other city'];
+var NAV=[['#home','Home','home'],['#shop','Shop All','shop-all'],['#shop-men',"Men's Fragrances",'shop-men'],['#shop-women',"Women's Fragrances",'shop-women'],['#shop-unisex','Unisex','shop-unisex'],['#shop-best','Best Sellers','shop-best'],['#about','About Us','about'],['#contact','Contact','contact']];
+
+/* ====== helpers ====== */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return 'PKR '+Math.round(n).toLocaleString('en-US')}
+function byId(id){return PRODUCTS.filter(function(p){return p.id===+id})[0]}
+var mem={};
+var store={
+  get:function(k,d){try{var v=localStorage.getItem('kp_'+k);if(v!=null)return JSON.parse(v)}catch(e){} return mem.hasOwnProperty(k)?mem[k]:d},
+  set:function(k,v){mem[k]=v;try{localStorage.setItem('kp_'+k,JSON.stringify(v))}catch(e){}}
+};
+var ICON={
+ bottle:'<svg class="ico" viewBox="0 0 24 24"><path d="M9.5 3h5v3h-5z"/><path d="M8 6h8l1.2 4v10a1 1 0 0 1-1 1H7.8a1 1 0 0 1-1-1V10z"/><path d="M8 13h8"/></svg>',
+ tag:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 12.5V4h8.5L21 13.5 13.5 21z"/><circle cx="7.6" cy="8.6" r="1.2"/></svg>',
+ truck:'<svg class="ico" viewBox="0 0 24 24"><path d="M2 6h11v9H2z"/><path d="M13 9.5h4l4 3.5v2h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+ chat:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+ heart:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>',
+ check:'<svg class="ico" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+function stars(r,acc){return '<span class="stars" style="--p:'+(r/5*100).toFixed(0)+'%" role="img" aria-label="Rated '+r+' out of 5"></span>'}
+function waLink(text){return 'https://wa.me/'+CONFIG.whatsapp+(text?'?text='+encodeURIComponent(text):'')}
+function discount(p){return p.orig>p.price?Math.round((1-p.price/p.orig)*100):0}
+function priceHTML(p){var d=discount(p);return '<div class="price"><b>'+money(p.price)+'</b>'+(d?'<s>'+money(p.orig)+'</s><em>'+d+'% off</em>':'')+'</div>'}
+
+/* ====== original bottle illustrations ====== */
+var uid=0;
+function bottle(p,o){
+  o=o||{};var id='b'+(++uid),dark=!!o.dark,L=p.liquid,C=p.cap;
+  var gf=dark?'rgba(255,255,255,.07)':'rgba(255,255,255,.55)',st=dark?'rgba(245,240,232,.45)':'rgba(17,17,17,.38)';
+  var S={
+   slab:{d:'M52 92h96a6 6 0 0 1 6 6v140a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6V98a6 6 0 0 1 6-6z',liq:122,neck:'<rect x="90" y="78" width="20" height="16" fill="'+C+'"/>',cap:'<rect x="76" y="30" width="48" height="50" rx="2" fill="'+C+'"/>',lab:[68,150,64,56,11,5.5],hl:[56,100,8,130]},
+   round:{d:'M28 172a72 72 0 1 0 144 0a72 72 0 1 0-144 0z',liq:150,neck:'<rect x="90" y="84" width="20" height="18" fill="'+C+'"/>',cap:'<rect x="80" y="34" width="40" height="52" rx="3" fill="'+C+'"/>',lab:[72,160,56,50,10,5],hl:[56,130,8,80]},
+   tall:{d:'M64 84h72a4 4 0 0 1 4 4v158a4 4 0 0 1-4 4H64a4 4 0 0 1-4-4V88a4 4 0 0 1 4-4z',liq:112,neck:'<rect x="92" y="70" width="16" height="16" fill="'+C+'"/>',cap:'<rect x="84" y="20" width="32" height="54" rx="2" fill="'+C+'"/>',lab:[72,150,56,64,10,5],hl:[66,96,7,140]},
+   flask:{d:'M74 92h52l30 150a8 8 0 0 1-8 10H52a8 8 0 0 1-8-10z',liq:130,neck:'<rect x="90" y="78" width="20" height="16" fill="'+C+'"/>',cap:'<rect x="82" y="36" width="36" height="44" rx="18" fill="'+C+'"/>',lab:[70,170,60,54,10,5],hl:[66,120,7,100]},
+   vial:{d:'M82 134h36a12 12 0 0 1 12 12v92a12 12 0 0 1-12 12H82a12 12 0 0 1-12-12v-92a12 12 0 0 1 12-12z',liq:150,neck:'<rect x="91" y="118" width="18" height="18" fill="'+C+'"/>',cap:'<circle cx="100" cy="98" r="20" fill="'+C+'"/><rect x="86" y="114" width="28" height="5" fill="#111"/>',lab:[80,176,40,44,8,4],hl:[74,150,6,80]}
+  }[p.shape];
+  var l=S.lab,tx=l[0]+l[2]/2;
+  var label='<rect x="'+l[0]+'" y="'+l[1]+'" width="'+l[2]+'" height="'+l[3]+'" fill="#F5F0E8" stroke="#C5A46D" stroke-width=".8"/>'+
+   '<text x="'+tx+'" y="'+(l[1]+l[3]/2-1)+'" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="'+l[4]+'" letter-spacing="2.4" fill="#111">KHAN</text>'+
+   '<text x="'+tx+'" y="'+(l[1]+l[3]/2+l[5]+6)+'" text-anchor="middle" font-family="Jost,sans-serif" font-size="'+l[5]+'" letter-spacing="1.2" fill="#7D5F2C">'+esc(p.name.toUpperCase().slice(0,15))+'</text>';
+  var attrs=o.nest?'x="'+o.nest[0]+'" y="'+o.nest[1]+'" width="200" height="280" ':'';
+  return '<svg '+attrs+'viewBox="'+(o.vb||'0 0 200 280')+'" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'+
+   '<defs><linearGradient id="'+id+'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+L+'" stop-opacity=".78"/><stop offset="1" stop-color="'+L+'"/></linearGradient>'+
+   '<linearGradient id="'+id+'s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>'+
+   '<linearGradient id="'+id+'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+   '<clipPath id="'+id+'c"><path d="'+S.d+'"/></clipPath></defs>'+
+   '<ellipse cx="100" cy="257" rx="62" ry="5" fill="'+(dark?'#000':'#111')+'" opacity="'+(dark?'.5':'.2')+'"/>'+
+   '<path d="'+S.d+'" fill="'+gf+'"/>'+
+   '<rect x="0" y="'+S.liq+'" width="200" height="280" fill="url(#'+id+'l)" clip-path="url(#'+id+'c)"/>'+
+   '<path d="'+S.d+'" fill="none" stroke="'+st+'" stroke-width="1.2"/>'+
+   label+
+   '<rect x="'+S.hl[0]+'" y="'+S.hl[1]+'" width="'+S.hl[2]+'" height="'+S.hl[3]+'" rx="3" fill="url(#'+id+'h)" opacity=".8"/>'+
+   S.neck+S.cap+
+   '<rect x="60" y="14" width="80" height="80" fill="url(#'+id+'s)" opacity="0"/>'+
+   '</svg>';
+}
+function art(p,view){
+  if(view===1){
+    return '<svg viewBox="0 0 300 280" aria-hidden="true" focusable="false"><rect x="22" y="96" width="128" height="158" fill="#111"/><rect x="30" y="104" width="112" height="142" fill="none" stroke="#C5A46D" stroke-width=".8"/><text x="86" y="170" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="20" letter-spacing="5" fill="#C5A46D">KHAN</text><text x="86" y="188" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" letter-spacing="2.4" fill="#F5F0E8">'+esc(p.name.toUpperCase())+'</text>'+bottle(p,{nest:[92,0]})+'</svg>';
+  }
+  if(view===2)return bottle(p,{vb:'44 96 112 124'});
+  return bottle(p);
+}
+
+/* ====== state ====== */
+var state={
+  cart:store.get('cart',[]),wish:store.get('wish',[]),
+  shop:{q:'',price:'all',sort:'pop',cat:'all'},keepQ:false,last:'',lastFocus:null
+};
+function saveCart(){store.set('cart',state.cart)}
+function cartCount(){return state.cart.reduce(function(a,i){return a+i.qty},0)}
+function subtotal(){return state.cart.reduce(function(a,i){var p=byId(i.id);return a+(p?p.price*i.qty:0)},0)}
+function shipping(s){return s===0?0:(s>=CONFIG.freeShipOver?0:CONFIG.shipFee)}
+function addToCart(id,q){
+  q=q||1;var it=state.cart.filter(function(i){return i.id===id})[0];
+  if(it)it.qty=Math.min(10,it.qty+q);else state.cart.push({id:id,qty:Math.min(10,q)});
+  saveCart();renderCart();toast(byId(id).name+' added to your cart');
+}
+function setQty(id,q){
+  var it=state.cart.filter(function(i){return i.id===id})[0];if(!it)return;
+  if(q<=0){state.cart=state.cart.filter(function(i){return i.id!==id})}else it.qty=Math.min(10,q);
+  saveCart();renderCart();if(location.hash==='#checkout')route(true);
+}
+var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2400)}
+
+/* ====== components ====== */
+function cardHTML(p,i){
+  var d=discount(p),w=state.wish.indexOf(p.id)>-1;
+  return '<article class="card rv" style="--i:'+((i||0)%4)+'">'+
+   '<div class="img" style="--tone:'+p.tone+'"><a href="#product-'+p.id+'" aria-label="'+esc(p.name)+', view details">'+bottle(p)+'</a>'+
+   '<div class="tags">'+(d?'<span class="tag">-'+d+'%</span>':'')+(CONFIG.showSampleLabels?'<span class="tag out">Sample</span>':'')+'</div>'+
+   '<button class="wish" data-action="wish" data-id="'+p.id+'" aria-pressed="'+w+'" aria-label="Add '+esc(p.name)+' to wishlist"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></button>'+
+   '<button class="qvbtn" data-action="qv" data-id="'+p.id+'">Quick view</button></div>'+
+   '<div class="body"><span class="cat-l">'+({men:'Men',women:'Women',unisex:'Unisex',attar:'Attar'}[p.cat])+' &middot; '+p.size+'</span>'+
+   '<h3><a href="#product-'+p.id+'">'+esc(p.name)+'</a></h3>'+
+   '<div class="rate">'+stars(p.rating)+'<span>'+p.rating.toFixed(1)+'</span></div>'+priceHTML(p)+
+   '<button class="btn add block" data-action="add" data-id="'+p.id+'">Add to cart</button></div></article>';
+}
+function cartItemHTML(i){
+  var p=byId(i.id);if(!p)return '';
+  return '<div class="ci"><a class="th" style="--tone:'+p.tone+'" href="#product-'+p.id+'" data-action="close" aria-label="'+esc(p.name)+'">'+bottle(p)+'</a><div><h4>'+esc(p.name)+'</h4><small>'+p.size+' &middot; '+money(p.price)+'</small>'+
+   '<div class="row"><div class="qty" role="group" aria-label="Quantity for '+esc(p.name)+'"><button data-action="dec" data-id="'+p.id+'" aria-label="Decrease quantity">&minus;</button><output aria-live="polite">'+i.qty+'</output><button data-action="inc" data-id="'+p.id+'" aria-label="Increase quantity">+</button></div>'+
+   '<b style="font-variant-numeric:tabular-nums">'+money(p.price*i.qty)+'</b></div>'+
+   '<button class="linkbtn" data-action="rm" data-id="'+p.id+'">Remove</button></div></div>';
+}
+function renderCart(){
+  var n=cartCount();$('#cartbadge').textContent=n?n:'';
+  var body=$('#drbody'),foot=$('#drfoot');
+  if(!state.cart.length){
+    body.innerHTML='<div class="empty"><h3>Your cart is empty</h3><p>Pick a fragrance to get started.</p><a class="btn" href="#shop" data-action="close">Browse fragrances</a></div>';foot.innerHTML='';foot.hidden=true;return;
+  }
+  foot.hidden=false;
+  var s=subtotal(),sh=shipping(s),left=Math.max(0,CONFIG.freeShipOver-s);
+  body.innerHTML=state.cart.map(cartItemHTML).join('');
+  foot.innerHTML='<div class="free-bar" style="--p:'+Math.min(1,s/CONFIG.freeShipOver)+'"><i></i></div>'+
+   '<p style="font-size:14px;color:var(--mut-light)">'+(left?'Add '+money(left)+' more for free delivery.':'You have free delivery across Pakistan.')+'</p>'+
+   '<div class="tot"><span>Subtotal</span><span>'+money(s)+'</span></div><div class="tot"><span>Delivery</span><span>'+(sh?money(sh):'Free')+'</span></div>'+
+   '<div class="tot big"><span>Total</span><span>'+money(s+sh)+'</span></div><a class="btn block" href="#checkout" data-action="close">Checkout</a>';
+}
+
+/* layers */
+var openLayer=null;
+function show(el,cls){el.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add(cls||'on')})})}
+function hide(el){el.classList.remove('on');setTimeout(function(){if(!el.classList.contains('on'))el.hidden=true},300)}
+function openL(name){
+  closeAll(true);state.lastFocus=document.activeElement;openLayer=name;
+  if(name==='cart'){show($('#drawer'));show($('#scrim'));setTimeout(function(){var f=$('#drawer button, #drawer a');f&&f.focus()},60)}
+  if(name==='search'){show($('#searchpane'));show($('#scrim'));setTimeout(function(){$('#sq').focus()},80);renderSearch('')}
+}
+function closeAll(quiet){
+  var dlg=$('#qv');if(dlg.open)dlg.close();
+  hide($('#drawer'));hide($('#searchpane'));hide($('#scrim'));
+  var m=$('#mnav');if(!m.hidden){m.hidden=true;$('.burger').setAttribute('aria-expanded','false')}
+  if(!quiet&&state.lastFocus&&state.lastFocus.focus){try{state.lastFocus.focus()}catch(e){}}
+  openLayer=null;
+}
+function renderSearch(q){
+  q=q.trim().toLowerCase();var list=q?PRODUCTS.filter(function(p){return (p.name+' '+p.cat+' '+p.top+' '+p.heart+' '+p.base).toLowerCase().indexOf(q)>-1}):PRODUCTS.slice().sort(function(a,b){return b.pop-a.pop}).slice(0,4);
+  $('#sres').innerHTML=(q?'':'<li class="lbl" style="padding:6px 0">Popular right now</li>')+(list.length?list.slice(0,6).map(function(p){return '<li><a href="#product-'+p.id+'" data-action="close"><span class="th" style="--tone:'+p.tone+'">'+bottle(p)+'</span><span><b>'+esc(p.name)+'</b><small>'+p.size+' &middot; '+p.cat+'</small></span><span>'+money(p.price)+'</span></a></li>'}).join(''):'<li style="padding:16px 0;color:var(--mut-light)">No fragrances match &ldquo;'+esc(q)+'&rdquo;. Try oud, rose or amber.</li>');
+}
+function quickView(id){
+  var p=byId(id),dlg=$('#qv');
+  dlg.innerHTML='<div class="qv-grid"><button class="icon-btn qv-x" data-action="closeqv" aria-label="Close quick view"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qv-art" style="--tone:'+p.tone+'">'+bottle(p)+'</div><div class="qv-info"><span class="eyebrow">'+CATS[p.cat]+'</span><h2 style="font-size:2.6rem;line-height:1">'+esc(p.name)+'</h2><div class="rate">'+stars(p.rating)+'<span>'+p.rating.toFixed(1)+'</span></div>'+priceHTML(p)+'<p style="color:var(--mut-light)">'+esc(p.desc)+'</p><p style="font-size:14px"><b>Notes:</b> '+esc(p.top)+' / '+esc(p.heart)+' / '+esc(p.base)+'</p><button class="btn block" data-action="add" data-id="'+p.id+'">Add to cart</button><a class="btn line block" href="#product-'+p.id+'" data-action="closeqv">View full details</a></div></div>';
+  state.lastFocus=document.activeElement;
+  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+}
+
+/* ====== views ====== */
+function homeView(){
+  var best=PRODUCTS.slice().sort(function(a,b){return b.pop-a.pop});
+  var ig=[0,2,4,6,1,7].map(function(k,i){var p=PRODUCTS[k];var bgs=['#2a211b','#E8D8CF','#C5A46D','#111','#DDD3C2','#3b2a22'];return '<a class="rv" style="--t:'+bgs[i]+';--i:'+(i%3)+'" data-ig target="_blank" rel="noopener" aria-label="View Khan Perfumes on Instagram">'+bottle(p,{dark:i===0||i===3||i===5})+'</a>'}).join('');
+  var heroP=[PRODUCTS[0],PRODUCTS[4],PRODUCTS[2]];
+  return '<section class="band dark hero"><div class="wrap"><div class="hero-in"><span class="eyebrow" style="--n:0">Khan Perfumes &middot; Pakistan</span>'+
+   '<h1 style="--n:1">Find Your <em>Signature</em> Scent.</h1><p class="lede" style="--n:2">Discover fragrances that leave a lasting impression.</p>'+
+   '<div class="cta-row" style="--n:3"><a class="btn gold" href="#shop">Shop Collection</a><a class="btn line" href="#shop-best">Explore Best Sellers</a></div>'+
+   '<div class="hero-meta" style="--n:4"><div><b>Cash on Delivery</b>Pay when it arrives</div><div><b>Order on WhatsApp</b>Fast, personal help</div><div><b>Across Pakistan</b>'+CONFIG.deliveryDays+'</div></div></div>'+
+   '<div class="hero-art" aria-hidden="true"><div class="plinth"></div>'+
+   [0,1,2].map(function(i){return bottle(heroP[i],{dark:true}).replace('<svg ','<svg class="b b'+(i+1)+'" style="--n:'+(i===1?0:i===0?1:2)+'" ')}).join('')+
+   '<div class="sweep"></div></div></div></section>'+
+
+  '<section class="band light"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Collections</span><h2 class="title">Shop by Category</h2></div><a class="btn line" href="#shop">View all</a></div>'+
+   '<div class="cats">'+
+   catCard('men',"Men's Perfumes",PRODUCTS[0],'linear-gradient(160deg,#2a211b,#111)','tall',true)+
+   catCard('women',"Women's Perfumes",PRODUCTS[2],'linear-gradient(160deg,#4a3430,#1a1311)','',true)+
+   catCard('unisex','Unisex Fragrances',PRODUCTS[4],'linear-gradient(160deg,#4a3a22,#1a1511)','',true)+
+   catCard('attar','Attar & Concentrated Perfumes',PRODUCTS[6],'linear-gradient(120deg,#3a2a1c,#14100d)','wide',true)+
+   '</div></div></section>'+
+
+  '<section class="band light-2"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Most loved</span><h2 class="title">Best Sellers</h2></div>'+(CONFIG.showSampleLabels?'<span class="note">Sample products with placeholder names and prices</span>':'')+'</div>'+
+   '<div class="grid-p">'+best.map(cardHTML).join('')+'</div><div style="margin-top:36px;text-align:center"><a class="btn" href="#shop-best">Explore best sellers</a></div></div></section>'+
+
+  '<section class="band light"><div class="wrap story"><h2 class="rv">A Fragrance That <em>Defines</em> You.</h2><div class="rv"><p class="txt">At Khan Perfumes, we believe fragrance is more than a scent &mdash; it&rsquo;s a memory, a personality, and a lasting impression. Explore fragrances selected to bring elegance and confidence to everyday life.</p>'+
+   '<ul class="facts"><li>Delivery <span>Across Pakistan</span></li><li>Payment <span>Cash on Delivery</span></li><li>Ordering <span>Website or WhatsApp</span></li></ul><div style="margin-top:28px"><a class="btn line" href="#about">Our story</a></div></div></div></section>'+
+
+  '<section class="band dark-2 promo"><div class="wrap"><div class="rv"><span class="eyebrow">New in store</span><h2 style="margin:16px 0 28px">Your Next Favourite Fragrance Awaits.</h2><a class="btn gold" href="#shop">Shop Now</a></div>'+
+   '<div class="vis" aria-hidden="true">'+bottle(PRODUCTS[7],{dark:true})+bottle(PRODUCTS[2],{dark:true})+bottle(PRODUCTS[6],{dark:true})+'</div></div></section>'+
+
+  '<section class="band light-2"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Customer reviews</span><h2 class="title">Words from our customers</h2></div><span class="note">Placeholder reviews. Replace with real customer feedback.</span></div>'+
+   '<div class="revs">'+
+   '<figure class="rev big rv" style="margin:0"><div>'+stars(5)+'</div><q>Placeholder review: the kind of line a happy customer might write about how long the scent lasts and how well the bottle was packed.</q><cite>Customer name, City (placeholder)</cite></figure>'+
+   '<figure class="rev rv" style="margin:0;--i:1"><div>'+stars(4.5)+'</div><q>Placeholder review about quick delivery and easy ordering on WhatsApp.</q><cite>Customer name, City (placeholder)</cite></figure>'+
+   '<figure class="rev rv" style="margin:0;--i:2"><div>'+stars(5)+'</div><q>Placeholder review about getting a premium-looking bottle at a fair price.</q><cite>Customer name, City (placeholder)</cite></figure></div></div></section>'+
+
+  '<section class="band light"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Why Khan Perfumes</span><h2 class="title">Why Shop With Us</h2></div></div><div class="why">'+
+   [[ICON.bottle,'Carefully Selected Fragrances','Every scent in the range is chosen for how it wears, not just how it smells in the bottle.'],[ICON.tag,'Affordable Prices','Premium-looking fragrances at prices that stay friendly, with clear discounts.'],[ICON.truck,'Nationwide Delivery','We deliver across Pakistan. Free delivery on orders above '+money(CONFIG.freeShipOver)+'.'],[ICON.chat,'Customer Support','Questions about a scent or an order? Message us on WhatsApp and we will help.']].map(function(w,i){return '<div class="rv" style="--i:'+i+'">'+w[0]+'<h3>'+w[1]+'</h3><p>'+w[2]+'</p></div>'}).join('')+'</div></div></section>'+
+
+  '<section class="band light-2"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Instagram</span><h2 class="title">Follow the Fragrance.</h2></div><a class="btn line" data-ig target="_blank" rel="noopener">Follow on Instagram</a></div><div class="ig">'+ig+'</div></div></section>';
+}
+function catCard(k,t,p,bg,cls,dark){return '<a class="cat rv '+cls+'" href="#shop-'+k+'"><div class="art" style="--cbg:'+bg+'">'+bottle(p,{dark:true})+(k==='attar'?bottle(PRODUCTS[7],{dark:true}):'')+'</div><div class="cap"><h3>'+t+'</h3><span class="go">Shop &rarr;</span></div></a>'}
+
+function filtered(){
+  var s=state.shop,list=PRODUCTS.slice();
+  if(s.cat==='best')list=list.filter(function(p){return p.pop>=80});else if(s.cat!=='all')list=list.filter(function(p){return p.cat===s.cat});
+  var q=s.q.trim().toLowerCase();if(q)list=list.filter(function(p){return (p.name+' '+p.cat+' '+p.top+' '+p.heart+' '+p.base+' '+p.desc).toLowerCase().indexOf(q)>-1});
+  if(s.price==='lt4')list=list.filter(function(p){return p.price<4000});
+  if(s.price==='4-6')list=list.filter(function(p){return p.price>=4000&&p.price<=6000});
+  if(s.price==='gt6')list=list.filter(function(p){return p.price>6000});
+  list.sort({pop:function(a,b){return b.pop-a.pop},asc:function(a,b){return a.price-b.price},desc:function(a,b){return b.price-a.price},rate:function(a,b){return b.rating-a.rating}}[s.sort]);
+  return list;
+}
+function shopView(){
+  var s=state.shop;
+  var chips=['all','men','women','unisex','attar','best'].map(function(k){return '<a class="chip" href="#'+(k==='all'?'shop':'shop-'+k)+'"'+(s.cat===k?' aria-current="true"':'')+'>'+(k==='all'?'All':k==='men'?'Men':k==='women'?'Women':k==='unisex'?'Unisex':k==='attar'?'Attar':'Best sellers')+'</a>'}).join('');
+  return '<section class="band light" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap"><div class="crumbs"><a href="#home">Home</a><span>/</span><span>'+CATS[s.cat]+'</span></div>'+
+   '<div class="page-head"><h1>'+CATS[s.cat]+'</h1></div>'+
+   '<div class="chips" style="margin-bottom:20px">'+chips+'</div>'+
+   '<div class="toolbar"><div class="field" style="flex:2 1 240px"><label for="shop-q">Search</label><input class="inp" id="shop-q" type="search" placeholder="Search by name or note" value="'+esc(s.q)+'"></div>'+
+   '<div class="field" style="flex:1 1 170px"><label for="shop-price">Price</label><select class="inp" id="shop-price"><option value="all">Any price</option><option value="lt4">Under PKR 4,000</option><option value="4-6">PKR 4,000 to 6,000</option><option value="gt6">Over PKR 6,000</option></select></div>'+
+   '<div class="field" style="flex:1 1 190px"><label for="shop-sort">Sort by</label><select class="inp" id="shop-sort"><option value="pop">Popularity</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option><option value="rate">Top rated</option></select></div></div>'+
+   '<p class="lbl" id="shop-count" role="status" style="margin-bottom:20px"></p><div id="shop-grid"></div>'+(CONFIG.showSampleLabels?'<p class="note skel-note">Sample products with placeholder names and prices. Replace them with your real inventory.</p>':'')+'</div></section>';
+}
+function updateGrid(){
+  var l=filtered(),g=$('#shop-grid');if(!g)return;
+  $('#shop-count').textContent=l.length+(l.length===1?' fragrance':' fragrances');
+  g.innerHTML=l.length?'<div class="grid-p">'+l.map(cardHTML).join('')+'</div>':'<div class="empty"><h3>No fragrances found</h3><p>Try a different search or clear the filters.</p><button class="btn" data-action="resetshop">Clear filters</button></div>';
+  revealSetup(g);
+}
+function productView(id){
+  var p=byId(id);if(!p)return shopView();
+  var related=PRODUCTS.filter(function(x){return x.id!==p.id&&(x.cat===p.cat||x.pop>85)}).slice(0,4),w=state.wish.indexOf(p.id)>-1;
+  return '<section class="band light" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap"><div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#shop-'+p.cat+'">'+CATS[p.cat]+'</a><span>/</span><span>'+esc(p.name)+'</span></div>'+
+   '<div class="pd"><div class="gal" style="--tone:'+p.tone+'"><div class="main" id="gmain">'+art(p,0)+'</div><div class="thumbs">'+[0,1,2].map(function(v){return '<button data-action="gview" data-v="'+v+'" data-id="'+p.id+'" aria-pressed="'+(v===0)+'" aria-label="Show view '+(v+1)+' of 3">'+art(p,v)+'</button>'}).join('')+'</div></div>'+
+   '<div class="info"><span class="eyebrow">'+CATS[p.cat]+(CONFIG.showSampleLabels?' &middot; Sample product':'')+'</span><h1>'+esc(p.name)+'</h1><div class="rate">'+stars(p.rating)+'<span>'+p.rating.toFixed(1)+' rating</span></div>'+priceHTML(p)+
+   '<p style="color:var(--mut-light);max-width:52ch">'+esc(p.desc)+'</p>'+
+   '<div class="notes"><div><small>Top</small>'+esc(p.top)+'</div><div><small>Heart</small>'+esc(p.heart)+'</div><div><small>Base</small>'+esc(p.base)+'</div></div>'+
+   '<div><span class="lbl">Size</span><div style="margin-top:6px"><span class="chip" aria-current="true">'+p.size+'</span></div></div>'+
+   '<div><span class="lbl" id="ql">Quantity</span><div style="margin-top:6px"><div class="qty" role="group" aria-labelledby="ql"><button data-action="pdec" aria-label="Decrease quantity">&minus;</button><input id="pd-qty" type="text" inputmode="numeric" value="1" aria-label="Quantity" readonly><button data-action="pinc" aria-label="Increase quantity">+</button></div></div></div>'+
+   '<div class="buy"><button class="btn" data-action="padd" data-id="'+p.id+'">Add to cart</button><button class="btn line" data-action="buynow" data-id="'+p.id+'">Buy now</button><button class="btn line wish-inline" data-action="wish" data-id="'+p.id+'" aria-pressed="'+w+'" style="flex:0 0 auto;min-width:46px;padding:0 14px" aria-label="Toggle wishlist"><svg class="ico" viewBox="0 0 24 24" style="'+(w?'fill:var(--err);stroke:var(--err)':'')+'"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg></button></div>'+
+   '<a class="btn wa block" target="_blank" rel="noopener" href="'+waLink('Assalam o Alaikum! I am interested in '+p.name+' ('+p.size+'). Is it available?')+'">Ask about this on WhatsApp</a>'+
+   '<div><details open><summary>Delivery across Pakistan</summary><p>Delivered in '+CONFIG.deliveryDays+' to cities nationwide. Free delivery above '+money(CONFIG.freeShipOver)+', otherwise '+money(CONFIG.shipFee)+'. Cash on Delivery available.</p></details><details><summary>How to wear</summary><p>'+(p.cat==='attar'?'Apply a small amount to pulse points: wrists, neck and behind the ears.':'Spray on pulse points from about 15 cm away. Avoid rubbing the wrists together.')+'</p></details><details><summary>Returns</summary><p>See our <a href="#policy-returns">return policy</a>.</p></details></div></div></div></div></section>'+
+   '<section class="band light-2"><div class="wrap"><div class="sec-head"><h2 class="title">You may also like</h2></div><div class="grid-p">'+related.map(cardHTML).join('')+'</div></div></section>';
+}
+function checkoutView(){
+  if(!state.cart.length)return '<section class="band light"><div class="wrap"><div class="empty"><h3>Your cart is empty</h3><p>Add a fragrance before checking out.</p><a class="btn" href="#shop">Browse fragrances</a></div></div></section>';
+  var s=subtotal(),sh=shipping(s),c=store.get('cust',{});
+  return '<section class="band light" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap"><div class="crumbs"><a href="#home">Home</a><span>/</span><span>Checkout</span></div><div class="page-head"><h1>Checkout</h1></div>'+
+   '<div class="co"><form class="form" id="coform" novalidate>'+
+   '<div class="field"><label for="co-name">Full name</label><input class="inp" id="co-name" autocomplete="name" value="'+esc(c.name)+'" aria-describedby="e-name"><span class="err" id="e-name"></span></div>'+
+   '<div class="two"><div class="field"><label for="co-phone">Phone number</label><div class="phone"><span>+92</span><input class="inp" id="co-phone" type="tel" inputmode="tel" placeholder="3XX XXXXXXX" autocomplete="tel-national" value="'+esc(c.phone)+'" aria-describedby="e-phone"></div><span class="err" id="e-phone"></span></div>'+
+   '<div class="field"><label for="co-city">City</label><select class="inp" id="co-city" aria-describedby="e-city"><option value="">Select your city</option>'+CITIES.map(function(x){return '<option'+(c.city===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select><span class="err" id="e-city"></span></div></div>'+
+   '<div class="field"><label for="co-address">Full address</label><textarea class="inp" id="co-address" autocomplete="street-address" placeholder="House, street, area, landmark" aria-describedby="e-address">'+esc(c.address)+'</textarea><span class="err" id="e-address"></span></div>'+
+   '<div class="field"><label for="co-notes">Order notes (optional)</label><input class="inp" id="co-notes" placeholder="Delivery instructions or gift note"></div>'+
+   '<fieldset style="border:0;padding:0;margin:0" class="pay"><legend class="lbl" style="margin-bottom:10px">Payment</legend>'+
+   '<label class="opt"><input type="radio" name="pay" value="cod" checked><span><b>Cash on Delivery</b><small>Pay in cash when your order arrives.</small></span></label>'+
+   '<label class="opt"><input type="radio" name="pay" value="whatsapp"><span><b>Order on WhatsApp</b><small>Send your order to us on WhatsApp. Our team confirms details and payment with you in chat.</small></span></label></fieldset>'+
+   '<button class="btn block" type="submit" id="co-submit">Place order</button><p style="font-size:14px;color:var(--mut-light)">Delivery across Pakistan in '+CONFIG.deliveryDays+'.</p></form>'+
+   '<aside class="sum"><h2>Order summary</h2>'+state.cart.map(function(i){var p=byId(i.id);return '<div class="sline"><span class="th" style="--tone:'+p.tone+'">'+bottle(p)+'</span><span><b>'+esc(p.name)+'</b><small>'+p.size+' &times; '+i.qty+'</small></span><span style="font-variant-numeric:tabular-nums">'+money(p.price*i.qty)+'</span></div>'}).join('')+
+   '<div class="tot"><span>Subtotal</span><span>'+money(s)+'</span></div><div class="tot"><span>Delivery</span><span>'+(sh?money(sh):'Free')+'</span></div><div class="tot big"><span>Total</span><span>'+money(s+sh)+'</span></div>'+
+   '<div class="free-bar" style="--p:'+Math.min(1,s/CONFIG.freeShipOver)+'"><i></i></div><div><a href="#shop" style="font-size:14px">Continue shopping</a> &middot; <button class="linkbtn" data-action="cart">Edit cart</button></div></aside></div></div></section>';
+}
+function orderText(o){
+  return 'Assalam o Alaikum Khan Perfumes! I would like to place an order.\n\nOrder: '+o.id+'\n'+o.items.map(function(i){return '- '+i.name+' ('+i.size+') x'+i.qty+' = '+money(i.price*i.qty)}).join('\n')+
+   '\n\nSubtotal: '+money(o.subtotal)+'\nDelivery: '+(o.shipping?money(o.shipping):'Free')+'\nTotal: '+money(o.total)+'\nPayment: '+(o.pay==='cod'?'Cash on Delivery':'Confirm on WhatsApp')+
+   '\n\nName: '+o.name+'\nPhone: +92 '+o.phone+'\nCity: '+o.city+'\nAddress: '+o.address+(o.notes?'\nNotes: '+o.notes:'');
+}
+function confirmView(){
+  var o=store.get('order',null);if(!o)return '<section class="band light"><div class="wrap"><div class="empty"><h3>No recent order</h3><p>Your latest order will appear here after checkout.</p><a class="btn" href="#shop">Browse fragrances</a></div></div></section>';
+  return '<section class="band light" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap"><div class="co"><div style="display:grid;gap:22px;align-content:start"><div class="okmark">'+ICON.check+'</div><span class="eyebrow">Order '+esc(o.id)+'</span><h1 style="font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1">Thank you, '+esc(o.name.split(' ')[0])+'.</h1>'+
+   '<p style="color:var(--mut-light);max-width:56ch">Your order details are ready. '+(CONFIG.orderEndpoint?'We have received your order.':'<b style="color:var(--ink)">One last step:</b> send the order to us on WhatsApp so our team receives it and can confirm delivery.')+'</p>'+
+   '<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(orderText(o))+'">Send order on WhatsApp</a>'+
+   '<ol class="steps"><li data-n="1">Send the order message to us on WhatsApp.</li><li data-n="2">We confirm availability and your delivery details.</li><li data-n="3">'+(o.pay==='cod'?'Pay in cash when your parcel arrives.':'We confirm payment details with you in chat.')+' Delivery takes '+CONFIG.deliveryDays+'.</li></ol>'+
+   '<div><a class="btn line" href="#shop">Continue shopping</a></div></div>'+
+   '<aside class="sum"><h2>Order summary</h2>'+o.items.map(function(i){var p=byId(i.id)||{tone:'#E6DCCB',shape:'slab',liquid:'#5A3A1E',cap:'#111',name:i.name};return '<div class="sline"><span class="th" style="--tone:'+p.tone+'">'+bottle(p)+'</span><span><b>'+esc(i.name)+'</b><small>'+esc(i.size)+' &times; '+i.qty+'</small></span><span style="font-variant-numeric:tabular-nums">'+money(i.price*i.qty)+'</span></div>'}).join('')+
+   '<div class="tot"><span>Subtotal</span><span>'+money(o.subtotal)+'</span></div><div class="tot"><span>Delivery</span><span>'+(o.shipping?money(o.shipping):'Free')+'</span></div><div class="tot big"><span>Total</span><span>'+money(o.total)+'</span></div>'+
+   '<dl class="kv"><dt>Payment</dt><dd>'+(o.pay==='cod'?'Cash on Delivery':'Confirm on WhatsApp')+'</dd><dt>Deliver to</dt><dd>'+esc(o.name)+'<br>+92 '+esc(o.phone)+'<br>'+esc(o.address)+', '+esc(o.city)+'</dd></dl></aside></div></div></section>';
+}
+function aboutView(){
+  return '<section class="band dark"><div class="wrap"><span class="eyebrow">About Khan Perfumes</span><h1 style="font-size:clamp(3rem,7vw,6rem);line-height:.96;margin:18px 0 24px;letter-spacing:-.02em">A Fragrance That <em style="color:var(--gold)">Defines</em> You.</h1><p class="lede" style="font-size:19px">At Khan Perfumes, we believe fragrance is more than a scent &mdash; it&rsquo;s a memory, a personality, and a lasting impression. Explore fragrances selected to bring elegance and confidence to everyday life.</p></div></section>'+
+   '<section class="band light"><div class="wrap two-col">'+[['Selected, not crowded','We keep the range focused on fragrances we would wear ourselves, across men, women, unisex and attar.'],['Fair, clear pricing','Premium-looking bottles at prices that stay affordable, with every price shown in PKR.'],['Easy to order','Order on the website with Cash on Delivery, or message us on WhatsApp and we will help you choose.'],['Delivered across Pakistan','We ship to cities nationwide in '+CONFIG.deliveryDays+'.']].map(function(v){return '<div class="rv"><h2 style="font-size:2rem;margin-bottom:8px">'+v[0]+'</h2><p style="color:var(--mut-light)">'+v[1]+'</p></div>'}).join('')+'</div><div class="wrap" style="margin-top:48px"><a class="btn" href="#shop">Shop collection</a></div></section>';
+}
+function contactView(){
+  return '<section class="band light" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap"><div class="page-head"><span class="eyebrow">Contact</span><h1 style="margin-top:12px">We are here to help.</h1></div><div class="two-col"><div><dl class="kv"><dt>WhatsApp and phone</dt><dd>'+esc(CONFIG.phoneDisplay)+'</dd><dt>Email</dt><dd>'+esc(CONFIG.email)+'</dd><dt>Address</dt><dd>'+esc(CONFIG.address)+'</dd><dt>Delivery</dt><dd>Across Pakistan in '+CONFIG.deliveryDays+'</dd></dl><p class="note" style="margin-top:22px">Contact details are placeholders. Edit them in the page settings.</p></div>'+
+   '<form class="form" id="ctform" novalidate><div class="field"><label for="ct-name">Your name</label><input class="inp" id="ct-name" autocomplete="name"></div><div class="field"><label for="ct-msg">Message</label><textarea class="inp" id="ct-msg" placeholder="Tell us what you are looking for"></textarea></div><a class="btn wa" id="ct-send" target="_blank" rel="noopener" href="'+waLink('Assalam o Alaikum Khan Perfumes!')+'">Send on WhatsApp</a></form></div></div></section>';
+}
+var POL={
+ shipping:['Shipping policy',[['Where we deliver','We deliver to cities across Pakistan.'],['Delivery time','Orders arrive in '+CONFIG.deliveryDays+' after confirmation.'],['Delivery charges','Free above '+money(CONFIG.freeShipOver)+'. Otherwise '+money(CONFIG.shipFee)+'.'],['Payment','Cash on Delivery is available on every order.']]],
+ returns:['Return policy',[['Damaged or wrong item','Message us on WhatsApp within 48 hours of delivery with photos and we will arrange a replacement.'],['Opened fragrances','For hygiene reasons, opened or used fragrances cannot be returned unless damaged.'],['Refunds','Approved refunds are made through the original payment method or agreed with you in chat.']]],
+ privacy:['Privacy policy',[['What we collect','Name, phone, city and address, only to deliver your order.'],['How we use it','To confirm and deliver orders and answer your questions. We do not sell your details.'],['Your choices','Message us to correct or delete your details.']]],
+ terms:['Terms and conditions',[['Orders','An order is confirmed once our team replies to you on WhatsApp or phone.'],['Prices','All prices are in Pakistani Rupees (PKR) and may change without notice.'],['Availability','Items are subject to availability.']]]
+};
+function policyView(k){
+  var d=POL[k]||POL.shipping;
+  return '<section class="band light" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap pol"><div class="crumbs"><a href="#home">Home</a><span>/</span><span>'+d[0]+'</span></div><h1 style="font-size:clamp(2.6rem,6vw,4.4rem);line-height:1">'+d[0]+'</h1><p class="note" style="margin-top:16px">Draft text. Review and replace with your final policy before launch.</p>'+d[1].map(function(s){return '<h2>'+s[0]+'</h2><p>'+s[1]+'</p>'}).join('')+'</div></section>';
+}
+
+/* ====== router ====== */
+function setNav(key){
+  $$('nav.main a,#navmobile a').forEach(function(a){if(a.dataset.k===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+function revealSetup(root){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  $$('.rv',root||document).forEach(function(el){
+    var r=el.getBoundingClientRect();if(r.top<window.innerHeight*.92)return;
+    el.classList.add('rv-wait');io.observe(el);
+  });
+}
+function wireLinks(){
+  $$('[data-wa-link]').forEach(function(a){a.href=waLink('Assalam o Alaikum Khan Perfumes! I have a question.')});
+  $$('[data-ig]').forEach(function(a){a.href=CONFIG.instagram});
+  $$('[data-fb]').forEach(function(a){a.href=CONFIG.facebook});
+}
+function route(same){
+  var h=(location.hash||'#home').slice(1),parts=h.split('-'),a=parts[0],arg=parts.slice(1).join('-'),html='',key=a;
+  if(a==='shop'){
+    if(!state.keepQ)state.shop.q='';state.keepQ=false;
+    state.shop.cat=CATS[arg]?arg:'all';key=state.shop.cat==='all'?'shop-all':'shop-'+state.shop.cat;html=shopView();
+  }else if(a==='product'){html=productView(arg);key='product'}
+  else if(a==='checkout'){html=checkoutView()}
+  else if(a==='confirmed'){html=confirmView()}
+  else if(a==='about'){html=aboutView()}
+  else if(a==='contact'){html=contactView()}
+  else if(a==='policy'){html=policyView(arg);key='policy'}
+  else{html=homeView();key='home'}
+  closeAll(true);
+  var app=$('#app');app.innerHTML=html;
+  if(a==='shop'){$('#shop-price').value=state.shop.price;$('#shop-sort').value=state.shop.sort;updateGrid()}
+  setNav(key);revealSetup(app);wireLinks();
+  if(!same&&state.last!==h){window.scrollTo(0,0);if(state.last)app.focus({preventScroll:true})}
+  state.last=h;
+}
+
+/* ====== events ====== */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-action]');
+  if(e.target.id==='scrim'||(!t&&e.target.closest('#scrim')))return closeAll();
+  if(!t)return;
+  var act=t.dataset.action,id=+t.dataset.id;
+  switch(act){
+   case 'menu':var m=$('#mnav'),o=m.hidden;if(o){closeAll(true);m.hidden=false}else m.hidden=true;t.setAttribute('aria-expanded',String(o));break;
+   case 'search':openL('search');break;
+   case 'cart':openL('cart');break;
+   case 'close':closeAll(act==='close'&&t.tagName==='A');break;
+   case 'closeqv':$('#qv').close();break;
+   case 'add':addToCart(id,1);break;
+   case 'inc':var it=state.cart.filter(function(i){return i.id===id})[0];if(it)setQty(id,it.qty+1);break;
+   case 'dec':var it2=state.cart.filter(function(i){return i.id===id})[0];if(it2)setQty(id,it2.qty-1);break;
+   case 'rm':setQty(id,0);break;
+   case 'wish':var ix=state.wish.indexOf(id);if(ix>-1){state.wish.splice(ix,1);toast('Removed from wishlist')}else{state.wish.push(id);toast('Saved to wishlist')}store.set('wish',state.wish);
+     $$('[data-action="wish"][data-id="'+id+'"]').forEach(function(b){var on=state.wish.indexOf(id)>-1;b.setAttribute('aria-pressed',String(on));var s=$('svg',b);if(s&&b.classList.contains('wish-inline')){s.style.fill=on?'var(--err)':'';s.style.stroke=on?'var(--err)':''}});break;
+   case 'qv':quickView(id);break;
+   case 'pinc':var qi=$('#pd-qty');qi.value=Math.min(10,+qi.value+1);break;
+   case 'pdec':var qd=$('#pd-qty');qd.value=Math.max(1,+qd.value-1);break;
+   case 'padd':addToCart(id,+$('#pd-qty').value||1);break;
+   case 'buynow':addToCart(id,+$('#pd-qty').value||1);location.hash='#checkout';break;
+   case 'gview':var v=+t.dataset.v,p=byId(id);$('#gmain').innerHTML=art(p,v);$$('.thumbs button').forEach(function(b){b.setAttribute('aria-pressed',String(b===t))});break;
+   case 'resetshop':state.shop.q='';state.shop.price='all';state.shop.sort='pop';route(true);break;
+  }
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(openLayer||!$('#mnav').hidden))closeAll()});
+$('#qv').addEventListener('click',function(e){if(e.target===this)this.close()});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.id==='shop-q'){state.shop.q=t.value;updateGrid()}
+  if(t.id==='sq')renderSearch(t.value);
+  if(t.id==='ct-msg'||t.id==='ct-name'){var n=$('#ct-name').value.trim();$('#ct-send').href=waLink('Assalam o Alaikum Khan Perfumes!'+(n?' I am '+n+'.':'')+'\n\n'+$('#ct-msg').value)}
+  if(t.classList&&t.classList.contains('inp')&&t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');var er=$('#e-'+t.id.replace('co-',''));if(er)er.textContent=''}
+});
+document.addEventListener('change',function(e){
+  if(e.target.id==='shop-price'){state.shop.price=e.target.value;updateGrid()}
+  if(e.target.id==='shop-sort'){state.shop.sort=e.target.value;updateGrid()}
+});
+document.addEventListener('submit',function(e){
+  var f=e.target;e.preventDefault();
+  if(f.id==='sform'){var q=$('#sq').value;state.shop.q=q;state.keepQ=true;closeAll(true);if(location.hash==='#shop'){route(true)}else location.hash='#shop';return}
+  if(f.id==='nlform'){var em=$('#nl-email').value.trim(),m=$('#nlmsg');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Enter a valid email address.';return}
+    m.textContent=CONFIG.newsletterEndpoint?'Thank you for subscribing.':'Newsletter signup is not connected yet.';return}
+  if(f.id==='coform')placeOrder();
+});
+function placeOrder(){
+  var name=$('#co-name').value.trim(),digits=$('#co-phone').value.replace(/\D/g,''),city=$('#co-city').value,addr=$('#co-address').value.trim(),bad=null;
+  if(digits.indexOf('92')===0&&digits.length===12)digits=digits.slice(2);else if(digits.charAt(0)==='0')digits=digits.slice(1);
+  function fail(id,msg){var el=$('#co-'+id);el.setAttribute('aria-invalid','true');$('#e-'+id).textContent=msg;if(!bad)bad=el}
+  ['name','phone','city','address'].forEach(function(k){$('#e-'+k).textContent='';$('#co-'+k).removeAttribute('aria-invalid')});
+  if(name.length<2)fail('name','Enter your full name.');
+  if(!/^3\d{9}$/.test(digits))fail('phone','Enter a Pakistani mobile number, for example 300 1234567.');
+  if(!city)fail('city','Select your city.');
+  if(addr.length<10)fail('address','Enter your full delivery address.');
+  if(bad){bad.focus();return}
+  var s=subtotal(),sh=shipping(s),pay=($('input[name="pay"]:checked')||{}).value||'cod';
+  var phone=digits.slice(0,3)+' '+digits.slice(3);
+  var o={id:'KP'+Date.now().toString().slice(-6)+Math.floor(Math.random()*90+10),name:name,phone:phone,city:city,address:addr,notes:$('#co-notes').value.trim(),pay:pay,subtotal:s,shipping:sh,total:s+sh,
+    items:state.cart.map(function(i){var p=byId(i.id);return {id:p.id,name:p.name,size:p.size,price:p.price,qty:i.qty}})};
+  store.set('order',o);store.set('cust',{name:name,phone:$('#co-phone').value,city:city,address:addr});
+  state.cart=[];saveCart();renderCart();location.hash='#confirmed';
+}
+window.addEventListener('hashchange',function(){route(false)});
+
+/* ====== init ====== */
+document.documentElement.classList.add('js');
+$('#navmain').innerHTML=NAV.map(function(n){return '<a href="'+n[0]+'" data-k="'+n[2]+'">'+n[1]+'</a>'}).join('');
+$('#navmobile').innerHTML=NAV.map(function(n){return '<a href="'+n[0]+'" data-k="'+n[2]+'" data-action="close">'+n[1]+'</a>'}).join('');
+$$('[data-c]').forEach(function(el){var k=el.dataset.c;el.textContent=k==='phone'?CONFIG.phoneDisplay:k==='email'?CONFIG.email:CONFIG.address});
+$('#copy').textContent='© '+new Date().getFullYear()+' Khan Perfumes. All rights reserved.';
+renderCart();route(true);
+})();
+</script>
